@@ -1,0 +1,233 @@
+$primary-color: #4caf50;
+$font-size: 16px;
+$spacing: 20px;
+$color: red;
+:root {
+  --primary-color: #($default-color);
+}
+.button {
+  background-color: var(--primary-color);
+  /*background-color: $primary-color;*/
+  font-size: $font-size;
+  padding: $spacing;
+  color: $color;
+}
+/*
+//SCSS/Less-змінні працюють під час компіляції;Css-змінні працюють у браузері;їх можна використовувати рахом 
+$default-color:#4caf50;
+:root{
+    --primary-color:#($default-color);
+}
+.button{
+    background-color:var(--primary-color);
+}
+*/
+/*
+$global-color:green;
+.card{
+    $local-color:red;
+    color:$local-color;
+    &_title{
+        border-color:$local-color;
+        background-color:$global-color;
+    }
+}
+//ця область видомості допомагає уникати конфліктів між змінними
+*/
+/*
+Вкладеність селекторів| у Less фбо Scss можна записати вкладено
+*/
+.navigation {
+  background-color: green;
+  ul {
+    list-style: none;
+    li {
+      display: inline-block;
+      a {
+        color: white;
+        &:hover {
+          color: black;
+        }
+      }
+    }
+  }
+}
+//символ & означає поточний батьківський селектор
+.button {
+  background-color: blue;
+  &:hover {
+    background-color: darkblue;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+//Вкладеність і ВЕМ|Для методології ВЕМ символ & особливо корисний
+.card {
+  padding: 20px;
+  &_title {
+    font-size: 24px;
+  }
+  &_description {
+    color: gray;
+  }
+  &--featured {
+    border: 2px solid gold;
+  }
+}
+/*
+.card-блок
+.card_title-елемент
+.card_description-елемент
+.card--featured-модифікатор
+Важливо не робити вкладеність занадто глибокою.краще  обмежуватися приблизно двома-трьома рівнями інакше утворюються дуже складні селектори
+*/
+//Міксини|це набір CSS-вдастивостей який можна повторно вставляти в різні селектори|
+//міксини у SCSS
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header {
+  @include flex-center;
+}
+.modal {
+  @include flex-center;
+}
+/*
+У SCSS:
+@mixin створює міксин| @include підключає міксин|Міксини Sass призначені для повторного використання груп стилів у різних місцях таблиців стилів
+*/
+//Міксини з параметрами|Параметри дозволяють передавати різні значення
+@mixin button-style($background, $text-color, $radius: 5px) {
+  background-color: $background;
+  color: $text-color;
+  border-radius: $radius;
+}
+.button-primary {
+  @include button-style(blue, white);
+}
+.button-danger {
+  @include button-style(red, white, 10px);
+}
+/*
+У SCSS параметр може мати значення за замовчування
+$radius:5px;
+тому його необовязково передавати при кожному виклику
+*/
+//------------
+//Міксин з @content у SCSS| @content дозволяє передати всередину міксина цілий блок стилю
+@mixin responsive($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+.container {
+  width: 100%;
+  @include responsive(768px) {
+    width: 750px;
+  }
+  @include responsive(1200px) {
+    width: 1140px;
+  }
+}
+//Спадкування та @extend| у контексті препроцесорів спадкування не означає звичайне CSS-успадкування від батьківського html елумент
+//@exted означає що один селектор приєднується до стилів іншого селектора
+.button-base {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.button-primary {
+  @extend .button-base;
+  background-color: blue;
+  color: white;
+}
+.button-danger {
+  @extend .button-base;
+  background-color: red;
+  color: white;
+}
+//це поєднує селектори scss
+//@extrend повідомляє sass що один селектор повинен отримати сттилі іншого
+//-----------
+/*
+Placeholder або тихий клас|тихий клас починається із %
+*/
+%flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header {
+  @extend %flex-center;
+  min-height: 100px;
+}
+.modal {
+  @extend %flex-center;
+  position: fixed;
+}
+//%flex-center не зявиться в css як окремий селектор
+//використовується для базових стилів які не повинні існувати як окремий html клас
+//------------
+/*
+Різниця між міксином і @extend| Міксин копіює властивості в кожне місце використання
+*/
+@mixin rounded {
+  border-radius: 5px;
+}
+.card {
+  @include rounded;
+}
+.button {
+  @include rounded;
+}
+//@extend обєднує селектори
+%rounded {
+  border-radius: 5px;
+}
+.card {
+  @extend %rounded;
+}
+.button {
+  @extend %rounded;
+}
+/*
+практичне правила 
+міксин використовуємо коли потрібні параметри аббо незалежне копіювання
+@extend використовуємо коли елементи справді є варіантими одного базового компонента
+*/
+//-------------
+//Математичні операції| Препроцесори можуть обчислення
+//-------------
+//Власні функції у SCSS|На відміну від міксина функції не вставляє набір стилів а повертає значення
+@function spacing($multiplier) {
+  @return 8px * $multiplier;
+}
+.card {
+  padding: spacing(3);
+  margin-bottom: spacing(2);
+}
+/*
+Функції доцільно використовати для:розрахунків,отримання значення з мапи,перетворення одиниць,обчислення розмірів,формування кольорів
+*/
+//---------------------------
+//Умовні конструкції @if |ддозволяє вибрати стилі залежно від умови
+$theme: dark;
+.page {
+  @if $theme == dark {
+    background-color: #222;
+    color: white;
+  } @else {
+    background-color: white;
+    color: #222;
+  }
+}
+//Цикл @for
+@for $i from 1 through 5 {
+  .margin-#{$i} {
+    margin: 4px * $i;
+  }
+}

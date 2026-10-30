@@ -1,0 +1,118 @@
+@primary-color: #4caf50;
+@font-size: 16px;
+@spacing: 20px;
+.button {
+  background-color: @primary-color;
+  font-size: @font-size;
+  padding: @spacing;
+}
+/*
+@global-color: green;
+.card{
+    @local-color:red;
+
+    color:@local-color;
+
+    .card_title{
+        border-color:@local-color;
+        background-color:@global-color;
+    }
+}
+.footer{
+    background-color:@global-color;
+}
+//@global-color доступна в усьому файлі
+//@local-color доступна всередині .card та її вкладених блоків
+*/
+.flex-center() {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header {
+  .flex-center();
+}
+.modal {
+  .flex-center();
+}
+//після компіляції властивості міксина будуть вставлені в .header i .modal
+//----------
+.button-style(@background,@text-color,@radius) {
+  background-color: @background;
+  color: @text-color;
+  border-radius: @radius;
+}
+.button-primary {
+  .button-style(blue,white,5px);
+}
+.button-danger {
+  .button-style(red,white,10px);
+}
+//-----------------------------------
+//@arguments у Less| @arguments містить усі значення передані в міксин
+.box-shadow(@x,@y,@blur,@color) {
+  box-shadow: @arguments;
+}
+.card {
+  .box-shadow(0,4px,10px,rgba(0,0,0,0.2));
+}
+//всі параметри потрібно передати одній CSS-властивість
+//--------------
+//Міксин без параметрів
+.clearfix() {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+.container {
+  .clearfix();
+}
+/*
+У Less краще створювати службовий міксин із круглими дужками
+.clearfix(){}
+Тоді сам .clearfix не буде виведений як окремий Css кдас а використовується саме як міксин
+*/
+//----------------------
+//Математичні операції| Препроцесори можуть обчислення
+@base-size: 16px;
+.title {
+  font-size: @base-size * 2;
+}
+.description {
+  font-size: @base-size*0.875;
+}
+.block {
+  padding: @base-size + 4px;
+}
+//для операцій із різними одиницями вимірювання краще використовувати css функцію calc()
+//тут виконується обчислення що виконує браузер тому що відсотки та пікселі залежать від реального розміру екрану
+//------------
+/*
+операції з кольорами в Less| Less має функції для створення відтінків із базового кольору
+*/
+@primary-color: #4caf50;
+.button {
+  background-color: @primary-color;
+  &:hover {
+    background-color: lighten(@primary-color, 10%);
+  }
+  &:active {
+    background-color: darken(@primary-color, 10%);
+  }
+}
+//основні функції
+/*
+lighten(@color,10%);
+darken(@color,10%);
+saturate(@color,10%);
+desaturate(@color,10%);
+fade(@color,50%);
+mix(@color1,@color2,50%);
+tint(@color,20%);
+shade(@color,20%);
+greyscale(@color);
+Це дозволяє визначити один основний колір і автоматично отримує кольори для наведення натискання рамки або неактивного стану
+
+*/

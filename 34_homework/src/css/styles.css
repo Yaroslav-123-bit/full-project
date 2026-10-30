@@ -1,0 +1,55 @@
+@font-face {
+    font-family: "Rubik Storm";
+    src: url("../assets/fonts/RubikStorm-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  
+}
+
+* {
+  box-sizing: border-box;
+}
+body{
+    font-family:"Rubik Storm", sans-serif;
+}
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background: #f4f6fb;
+  color: #182230;
+  font-family: "LocalDemo", Arial, sans-serif;
+}
+
+.container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgb(20 35 80 / 10%);
+}
+
+.eyebrow {
+  color: #3157d5;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #3157d5;
+  color: white;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  width: min(100%, 400px);
+  margin-top: 24px;
+}

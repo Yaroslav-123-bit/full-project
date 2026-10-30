@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Повнофункціональний слайдер на чистому JavaScript">
+    <title>ДЗ 27.1 — JavaScript Slider</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <p class="eyebrow">ДЗ 27.1 · Vanilla JavaScript</p>
+            <h1>Мандруй світом</h1>
+            <p class="subtitle">Слайдер із функціональним підходом, автопрокруткою та керуванням жестами.</p>
+        </header>
+
+        <section class="slider" aria-label="Галерея подорожей">
+            <div class="slider__viewport" id="sliderViewport" tabindex="0"
+                 aria-roledescription="carousel" aria-label="Слайди">
+                <article class="slide slide--active" aria-hidden="false">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85"
+                         alt="Гірський краєвид під час заходу сонця">
+                    <div class="slide__shade"></div>
+                    <div class="slide__content">
+                        <span class="slide__tag">01 / ПРИРОДА</span>
+                        <h2>Знайди свій горизонт</h2>
+                        <p>Відкривай місця, де хочеться зупинитися й просто дивитися.</p>
+                    </div>
+                </article>
+
+                <article class="slide" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85"
+                         alt="Зоряне небо над гірською вершиною">
+                    <div class="slide__shade"></div>
+                    <div class="slide__content">
+                        <span class="slide__tag">02 / НІЧНЕ НЕБО</span>
+                        <h2>Ближче до зірок</h2>
+                        <p>Іноді найкращі історії починаються далеко від міського шуму.</p>
+                    </div>
+                </article>
+
+                <article class="slide" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85"
+                         alt="Озеро серед зелених гір">
+                    <div class="slide__shade"></div>
+                    <div class="slide__content">
+                        <span class="slide__tag">03 / СПОКІЙ</span>
+                        <h2>Зроби паузу</h2>
+                        <p>Зміни темп, вдихни на повні груди та насолоджуйся моментом.</p>
+                    </div>
+                </article>
+
+                <article class="slide" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85"
+                         alt="Гірське озеро та сонячне світло">
+                    <div class="slide__shade"></div>
+                    <div class="slide__content">
+                        <span class="slide__tag">04 / ПРИГОДИ</span>
+                        <h2>Вирушай назустріч новому</h2>
+                        <p>Кожна подорож починається з маленького кроку.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="slider__top-controls">
+                <span class="status" id="autoplayStatus" aria-live="polite">
+                    <span class="status__dot"></span>
+                    Автопрокрутка активна
+                </span>
+                <button class="icon-button" id="pauseButton" type="button"
+                        aria-label="Призупинити автопрокрутку">Ⅱ</button>
+            </div>
+
+            <button class="nav-button nav-button--prev" id="prevButton" type="button"
+                    aria-label="Попередній слайд">‹</button>
+            <button class="nav-button nav-button--next" id="nextButton" type="button"
+                    aria-label="Наступний слайд">›</button>
+
+            <div class="slider__bottom">
+                <div class="slide-counter" aria-live="polite">
+                    <span id="currentSlide">01</span>
+                    <span class="slide-counter__divider">/</span>
+                    <span id="totalSlides">04</span>
+                </div>
+                <div class="indicators" id="indicators" aria-label="Вибір слайда"></div>
+                <span class="hint">← → для навігації</span>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Створено на HTML, CSS та чистому JavaScript</span>
+            <span>Керування: кнопки · клавіатура · свайп · перетягування</span>
+        </footer>
+    </main>
+</body>
+</html>

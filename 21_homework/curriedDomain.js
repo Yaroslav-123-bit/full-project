@@ -15,14 +15,19 @@
 */
 
 function curriedDomain(protocol) {
-  // code
+  return function (doimanName) {
+    return function (tid) {
+      return `${protocol}://${domainName}.${tid}`;
+    };
+  };
 }
 
 // Приклад використання
-// const protocolSetter = curriedDomain('https')
-// const domainNameSetter = protocolSetter('example')
-// const fullDomain = domainNameSetter('com') // Повинно повернути 'https://example.com'
-// console.log('Full Domain:', fullDomain)
+const protocolSetter = curriedDomain("https");
+const domainNameSetter = protocolSetter("example");
+const fullDomain = domainNameSetter("com"); // Повинно повернути 'https://example.com'
+console.log("Full Domain:", fullDomain);
+console.log(curriedDomain("https")("example")("com"));
 
 /*
  Ось як працює цей код:
@@ -31,5 +36,4 @@ function curriedDomain(protocol) {
  При другому виклику ця повернена функція приймає назву домену (domainName, наприклад, ‘example’ або ‘mywebsite’) і повертає ще одну функцію, яка приймає домен верхнього рівня.
  При третьому виклику остання функція приймає домен верхнього рівня (tld, наприклад, ‘com’, ‘org’) і повертає повне доменне ім’я у форматі protocol://domainName.tld.
 */
-
-export { curriedDomain }
+export { curriedDomain };

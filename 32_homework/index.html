@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="main.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="#" class="logo">CINE<span>SEARCH</span></a>
+      <span class="header-label">MOVIE DATABASE</span>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">ТВОЯ НАСТУПНА ІСТОРІЯ ПОЧИНАЄТЬСЯ ТУТ</p>
+        <h1>Знайди свій <span>наступний фільм.</span></h1>
+        <p class="subtitle">Шукай фільми та серіали серед тисяч історій.</p>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Введи назву фільму..."
+            autocomplete="off"
+            aria-label="Пошук фільмів"
+          />
+          <button id="clearButton" type="button" aria-label="Очистити пошук">
+            ×
+          </button>
+        </div>
+
+        <p class="search-hint">
+          Почни вводити назву — результати з'являться автоматично
+        </p>
+      </section>
+
+      <section class="results-section">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">КОЛЕКЦІЯ</p>
+            <h2 id="resultsTitle">Популярні пошукові запити</h2>
+          </div>
+          <span id="resultCount" class="result-count"></span>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite">
+          Введи назву фільму, наприклад Batman або Avatar.
+        </div>
+
+        <div id="moviesGrid" class="movies-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Movie LiveSearch · Навчальний проєкт</p>
+      <p>Дані про фільми надає OMDb API</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальний проєкт з автоматизації фронтенду за допомогою Gulp">
+  <title>Gulp Starter — автоматизація фронтенду</title>
+  <link rel="stylesheet" href="dist/css/main.css">
+  <script src="dist/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Gulp Starter головна"><span class="brand-mark">G</span> Gulp<span class="brand-light">Starter</span></a>
+    <span class="header-note">FRONTEND AUTOMATION LAB</span>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <p class="eyebrow"><span class="pulse"></span> BUILD SMARTER · SHIP FASTER</p>
+      <h1>Менше рутини.<br><span>Більше результату.</span></h1>
+      <p class="hero-copy">Навчальний проєкт, який автоматизує щоденні завдання фронтенд-розробки за допомогою Gulp.</p>
+      <a class="primary-button" href="#pipeline">Дослідити процес <span aria-hidden="true">↓</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-code" aria-hidden="true"><span>01</span> gulp.task('build') <b>✓</b><br><span>02</span> compile SCSS <b>✓</b><br><span>03</span> optimize CSS <b>✓</b></div>
+    </section>
+
+    <section class="shell pipeline-section" id="pipeline">
+      <div class="section-heading"><div><p class="eyebrow">THE WORKFLOW</p><h2>Один процес. П'ять можливостей.</h2></div><p class="section-copy">Зміни вихідний код — Gulp виконає повторювані дії за тебе.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon icon-scss">{ }</div><p class="card-index">01 / STYLES</p><h3>SCSS-компіляція</h3><p>Змінні, вкладені правила та модульні стилі компілюються у звичайний CSS.</p><span class="tag">gulp-sass · Dart Sass</span></article>
+        <article class="feature-card"><div class="feature-icon icon-live">↻</div><p class="card-index">02 / FEEDBACK</p><h3>Live Reload</h3><p>BrowserSync оновлює сторінку або стилі після збереження файлів.</p><span class="tag">BrowserSync</span></article>
+        <article class="feature-card"><div class="feature-icon icon-prefix">{…}</div><p class="card-index">03 / SUPPORT</p><h3>Вендорні префікси</h3><p>Autoprefixer додає потрібні префікси на основі цільових браузерів.</p><span class="tag">PostCSS · Autoprefixer</span></article>
+        <article class="feature-card"><div class="feature-icon icon-format">≋</div><p class="card-index">04 / QUALITY</p><h3>Читабельний CSS</h3><p>Розгорнутий CSS та source maps спрощують налагодження стилів.</p><span class="tag">expanded · sourcemaps</span></article>
+        <article class="feature-card feature-card-wide"><div class="feature-icon icon-min">↓</div><div><p class="card-index">05 / PERFORMANCE</p><h3>Мінімізація стилів</h3><p>Окремий крок збірки стискає CSS, прибираючи зайві пробіли й оптимізуючи вихідний файл для публікації.</p><span class="tag">gulp-clean-css</span></div><div class="size-demo"><span>main.css</span><div class="size-bar"><i></i></div><strong>optimized</strong></div></article>
+      </div>
+    </section>
+
+    <section class="terminal-section"><div class="shell terminal-layout"><div><p class="eyebrow">DEVELOPER EXPERIENCE</p><h2>Збірка однією командою.</h2><p class="section-copy">Запусти dev-режим для розробки або створи оптимізовані файли для публікації.</p></div><div class="terminal"><div class="terminal-top"><span></span><span></span><span></span><small>TERMINAL</small></div><p><i>$</i> npm install</p><p class="terminal-muted">Встановлення залежностей</p><p><i>$</i> npm run dev</p><p class="terminal-success">✓ SCSS watcher ready</p><p class="terminal-success">✓ BrowserSync running on :3000</p><p><i>$</i> npm run build</p><p class="terminal-success">✓ CSS compiled and minified</p></div></div></section>
+
+    <section class="shell about-section"><p class="eyebrow">PROJECT CHECKLIST</p><h2>Готовий до наступного кроку.</h2><div class="checklist"><p><span>✓</span> Зрозуміла структура проєкту</p><p><span>✓</span> Автоматизація стилів через Gulp</p><p><span>✓</span> Інструкції в README.md</p><p><span>✓</span> Підготовка до GitHub Pages</p></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> Gulp<span class="brand-light">Starter</span></a><p>Навчальний проєкт · SCSS + Gulp + BrowserSync</p><a href="#top" class="back-top">На початок ↑</a></div></footer>
+</body>
+</html>

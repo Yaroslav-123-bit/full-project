@@ -1,0 +1,219 @@
+@charset "UTF-8";
+:root {
+  --primary-color: #($default-color);
+}
+
+.button {
+  background-color: var(--primary-color);
+  /*background-color: $primary-color;*/
+  font-size: 16px;
+  padding: 20px;
+  color: red;
+}
+
+/*
+//SCSS/Less-змінні працюють під час компіляції;Css-змінні працюють у браузері;їх можна використовувати рахом 
+$default-color:#4caf50;
+:root{
+    --primary-color:#($default-color);
+}
+.button{
+    background-color:var(--primary-color);
+}
+*/
+/*
+$global-color:green;
+.card{
+    $local-color:red;
+    color:$local-color;
+    &_title{
+        border-color:$local-color;
+        background-color:$global-color;
+    }
+}
+//ця область видомості допомагає уникати конфліктів між змінними
+*/
+/*
+Вкладеність селекторів| у Less фбо Scss можна записати вкладено
+*/
+.navigation {
+  background-color: green;
+}
+.navigation ul {
+  list-style: none;
+}
+.navigation ul li {
+  display: inline-block;
+}
+.navigation ul li a {
+  color: white;
+}
+.navigation ul li a:hover {
+  color: black;
+}
+
+.button {
+  background-color: blue;
+}
+.button:hover {
+  background-color: darkblue;
+}
+.button:disabled {
+  opacity: 0.5;
+}
+
+.card {
+  padding: 20px;
+}
+.card_title {
+  font-size: 24px;
+}
+.card_description {
+  color: gray;
+}
+.card--featured {
+  border: 2px solid gold;
+}
+
+/*
+.card-блок
+.card_title-елемент
+.card_description-елемент
+.card--featured-модифікатор
+Важливо не робити вкладеність занадто глибокою.краще  обмежуватися приблизно двома-трьома рівнями інакше утворюються дуже складні селектори
+*/
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*
+У SCSS:
+@mixin створює міксин| @include підключає міксин|Міксини Sass призначені для повторного використання груп стилів у різних місцях таблиців стилів
+*/
+.button-primary {
+  background-color: blue;
+  color: white;
+  border-radius: 5px;
+}
+
+.button-danger {
+  background-color: red;
+  color: white;
+  border-radius: 10px;
+}
+
+/*
+У SCSS параметр може мати значення за замовчування
+$radius:5px;
+тому його необовязково передавати при кожному виклику
+*/
+.container {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+@media (min-width: 1200px) {
+  .container {
+    width: 1140px;
+  }
+}
+
+.button-base, .button-danger, .button-primary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-primary {
+  background-color: blue;
+  color: white;
+}
+
+.button-danger {
+  background-color: red;
+  color: white;
+}
+
+/*
+Placeholder або тихий клас|тихий клас починається із %
+*/
+.modal, .header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header {
+  min-height: 100px;
+}
+
+.modal {
+  position: fixed;
+}
+
+/*
+Різниця між міксином і @extend| Міксин копіює властивості в кожне місце використання
+*/
+.card {
+  border-radius: 5px;
+}
+
+.button {
+  border-radius: 5px;
+}
+
+.button, .card {
+  border-radius: 5px;
+}
+
+/*
+практичне правила 
+міксин використовуємо коли потрібні параметри аббо незалежне копіювання
+@extend використовуємо коли елементи справді є варіантими одного базового компонента
+*/
+.card {
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+/*
+Функції доцільно використовати для:розрахунків,отримання значення з мапи,перетворення одиниць,обчислення розмірів,формування кольорів
+*/
+.page {
+  background-color: #222;
+  color: white;
+}
+
+.margin-1 {
+  margin: 4px;
+}
+
+.margin-2 {
+  margin: 8px;
+}
+
+.margin-3 {
+  margin: 12px;
+}
+
+.margin-4 {
+  margin: 16px;
+}
+
+.margin-5 {
+  margin: 20px;
+}
+
+/*# sourceMappingURL=style.css.map */
