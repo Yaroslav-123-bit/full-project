@@ -22,6 +22,7 @@ function sumArray(numbers: number[]): number {
 // Вивід до консолі для демонстрації
 console.log(sumArray([1, 2, 3, 4])); // Повинно вивести 10
 console.log(sumArray([])); // Повинно вивести 0
+console.log(sumArray([10, 20, 30])); // 60 виходить
 
 /*
  * #2
@@ -39,14 +40,20 @@ console.log(sumArray([])); // Повинно вивести 0
  *
  */
 
-type User = {};
+type User = {
+  name: string;
+  age: number;
+  isActive: boolean;
+};
 
-function createUser() {
-  // code here
+function createUser(name: string, age: number, isActive: boolean = true): User {
+  return { name, age, isActive };
 }
 
-// const newUser = createUser('Анна', 25, true)
-// console.log(newUser)
+const newUser = createUser("Анна", 25, true);
+console.log(newUser);
+const defaultUser = createUser("Юрій", 45);
+console.log(defaultUser);
 
 /*
  * #3
@@ -70,16 +77,33 @@ function createUser() {
  *
  */
 
-enum OrderStatus {}
+enum OrderStatus {
+  Pending = "Pending",
+  Shipped = "Shipped",
+  Delivered = "Delivered",
+  Cancelled = "Cancelled",
+}
 
-function getOrderStatus() {
-  // code here
+function getOrderStatus(status: OrderStatus): string {
+  switch (status) {
+    case OrderStatus.Pending:
+      return "Замовлення очікує на обробку";
+    case OrderStatus.Shipped:
+      return "Замовлення було відправлено";
+    case OrderStatus.Delivered:
+      return "Замовлення скасовано";
+    case OrderStatus.Cancelled:
+      return "Замовлення скасовано ";
+
+    default:
+      throw new Error("Невідомий статус замовлення");
+  }
 }
 
 // Приклад виклику функції
-// console.log(getOrderStatus(OrderStatus.Pending))
-// console.log(getOrderStatus(OrderStatus.Shipped))
-// console.log(getOrderStatus(OrderStatus.Delivered))
-// console.log(getOrderStatus(OrderStatus.Cancelled))
+console.log(getOrderStatus(OrderStatus.Pending));
+console.log(getOrderStatus(OrderStatus.Shipped));
+console.log(getOrderStatus(OrderStatus.Delivered));
+console.log(getOrderStatus(OrderStatus.Cancelled));
 
 export { sumArray, createUser, OrderStatus, getOrderStatus };
