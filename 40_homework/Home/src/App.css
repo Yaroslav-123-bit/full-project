@@ -1,0 +1,151 @@
+#root {
+  width: 100%;
+}
+
+.app {
+  width: min(1100px, 92%);
+  margin: 50px auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.app-header h1 {
+  color: #777bff;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.app-header p {
+  color: #aaa;
+}
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.form-card,
+.posts-section {
+  padding: 25px;
+  border: 1px solid #444;
+  border-radius: 14px;
+  background: #202027;
+}
+
+.form-card h2,
+.posts-section h2 {
+  margin-top: 0;
+  color: #8589ff;
+}
+
+.form-card > p {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-card label {
+  font-weight: 600;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #15151a;
+  color: white;
+  font: inherit;
+}
+
+.form-card textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-card button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #646cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-card button:hover {
+  background: #535bf2;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #292943;
+  overflow-wrap: anywhere;
+}
+
+.result h3 {
+  color: #a2a5ff;
+}
+
+.posts-section {
+  margin-top: 30px;
+}
+
+.posts-section > p {
+  color: #aaa;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.post-card {
+  padding: 18px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #191920;
+}
+
+.post-card h3 {
+  color: #a2a5ff;
+  font-size: 17px;
+}
+
+.post-card p {
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.post-card span {
+  color: #888;
+  font-size: 12px;
+}
+
+.error {
+  color: #ff7777;
+}
+
+@media (max-width: 700px) {
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header h1 {
+    font-size: 28px;
+  }
+}
