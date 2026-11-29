@@ -1,0 +1,92 @@
+
+.app {
+  width: min(850px, 92%);
+  margin: 60px auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  color: #8589ff;
+  font-size: 34px;
+}
+
+.app-header p,
+.app-footer {
+  color: #aaa;
+}
+
+.data-container {
+  padding: 30px;
+  background: #202027;
+  border: 1px solid #41414f;
+  border-radius: 16px;
+}
+
+.data-container h2 {
+  color: #8589ff;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.controls button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #646cff;
+  color: white;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.loading {
+  color: #8589ff;
+  text-align: center;
+}
+
+.error {
+  color: #ff7777;
+  text-align: center;
+}
+
+.post-card {
+  padding: 22px;
+  background: #191920;
+  border-radius: 12px;
+}
+
+.post-card h3 {
+  color: #a2a5ff;
+  text-transform: capitalize;
+}
+
+.post-card p {
+  color: #ddd;
+  line-height: 1.7;
+}
+
+.post-card span {
+  color: #999;
+  font-size: 13px;
+}
+
+.app-footer {
+  margin-top: 35px;
+  text-align: center;
+  font-size: 13px;
+}
