@@ -1,0 +1,17 @@
+{
+  "name": "59_homework",
+  "version": "1.0.0",
+  "description": "Asynchronous Gzip file compression and decompression",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

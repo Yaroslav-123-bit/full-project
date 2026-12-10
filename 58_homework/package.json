@@ -1,0 +1,16 @@
+{
+  "name": "58_homework",
+  "version": "1.0.0",
+  "description": "Secure cryptographic functions using Node.js",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Деталі статті</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Інформація про статтю</h1>
+      <nav>
+        <a href="/users">Користувачі</a>
+        <a href="/articles">До списку статей</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <% if (article) { %>
+      <article class="detail-card">
+        <h2><%= article.title %></h2>
+        <p><strong>ID:</strong> <%= article.id %></p>
+        <div class="article-content"><%= article.content %></div>
+        <a class="button" href="/articles"> Назад до списку </a>
+      </article>
+      <% } else { %>
+      <p class="empty-state">Статтю не знайдено.</p>
+      <% } %>
+    </main>
+
+    <footer>
+      <p>Навчальний проєкт Express + PUG + EJS</p>
+    </footer>
+  </body>
+</html>

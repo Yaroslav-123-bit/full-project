@@ -1,0 +1,32 @@
+
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Список користувачів
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header
+      h1 Система керування користувачами
+      nav
+        a(href="/users") Користувачі
+        a(href="/articles") Статті
+
+    main.container
+      h2 Список користувачів
+
+      if users && users.length
+        .user-list
+          each user in users
+            article.user-card
+              h3= user.username
+              p
+                | Ідентифікатор:
+                strong= user.id
+              a.button(href=`/users/${user.id}`) Переглянути
+      else
+        p.empty-state Користувачів поки немає.
+
+    footer
+      p Навчальний проєкт Express + PUG + EJS

@@ -1,0 +1,129 @@
+.app {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f2f3f8;
+  color: #252535;
+}
+
+.app-header,
+.app-footer {
+  text-align: center;
+}
+
+.app-header {
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  color: #646cff;
+  margin-bottom: 10px;
+}
+
+.app-header p,
+.app-footer {
+  color: #666;
+}
+
+.app-content {
+  width: min(550px, 100%);
+  margin: 0 auto;
+}
+
+.form-container {
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  outline: 2px solid #646cff;
+  border-color: transparent;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 13px;
+}
+
+.registration-form button {
+  padding: 13px;
+  color: white;
+  background: #646cff;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.registration-form button:hover {
+  background: #5359df;
+}
+
+.registration-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  margin-top: 25px;
+  padding: 15px;
+  background: #e7f7ec;
+  border: 1px solid #a5dfb5;
+  border-radius: 8px;
+  color: #236b38;
+}
+
+.success-message h3 {
+  margin-top: 0;
+}
+
+.success-message p {
+  margin-bottom: 5px;
+}
+
+.app-footer {
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 25px 12px;
+  }
+
+  .form-container {
+    padding: 20px;
+  }
+}

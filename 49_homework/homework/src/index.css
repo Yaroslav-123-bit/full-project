@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  background: #f2f3f8;
+  color: #252535;
+}
+
+main {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  color: #646cff;
+  font-size: 24px;
+}
+
+[role="status"] {
+  color: #646cff;
+}
+
+[role="alert"] {
+  color: #dc3545;
+  font-weight: 600;
+}

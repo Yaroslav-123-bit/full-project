@@ -1,0 +1,15 @@
+.app {
+  min-height: 100vh;
+  background: #f4f6fa;
+}
+
+.app-footer {
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .app-footer {
+    padding: 15px 10px;
+  }
+}

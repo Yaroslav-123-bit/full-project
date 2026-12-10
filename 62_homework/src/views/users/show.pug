@@ -1,0 +1,28 @@
+
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Деталі користувача
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header
+      h1 Інформація про користувача
+      nav
+        a(href="/users") До списку користувачів
+        a(href="/articles") Статті
+
+    main.container
+      if user
+        article.detail-card
+          h2= user.username
+          p
+            strong ID:
+            |  #{user.id}
+          a.button(href="/users") Назад до списку
+      else
+        p.empty-state Користувача не знайдено.
+
+    footer
+      p Навчальний проєкт Express + PUG + EJS
